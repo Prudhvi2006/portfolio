@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Portfolio Book | Medisetti Prudhvi</title>
+    <!-- BoxIcon -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+        *{
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            box-sizing: border-box;
+            border: none;
+            outline: none;
+        }
+        :root {
+            --bg-color: #151f28;
+            --main-color: #00abf0;
+            --text-color: #333;
+            --second-text-color: #555;
+            --white-color:#fff;
+            --cover-color:linear-gradient(45deg, #00abf0, #006e9a);
+            --pages-color:linear-gradient(90deg, #fff, #ddd);
+            --border: 0.125rem solid #00abf0;
+            --box-shadow: 0 0 0.8rem rgba(0,0,0,0.2);
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+            font-family: "Nunito", sans-serif;
+        }
+        .wrapper{
+            position: relative;
+            width: 66rem;
+            height: 45rem;
+            padding: 2rem;
+            perspective: 250rem;
+            animation: show-animate 2s forwards;
+        }
+        @keyframes show-animate {
+            0%, 30% { opacity: 0; transform: rotate(-20deg); }
+            100% { opacity: 1; transform: rotate(0deg); }
+        }
+        .cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #029bca;
+            box-shadow: var(--box-shadow);
+            border-top-left-radius: 0.6rem;
+            border-bottom-left-radius: 0.6rem;
+            transform-origin: right;
+        }
+        .cover.cover-left{ z-index: -1; }
+        .cover.cover-right{
+            z-index: 100;
+            transition: transform 1s cubic-bezier(.645, .045, .355, 1);
+            border-radius: 0 0.6rem 0.6rem 0;
+        }
+        .cover.cover-right.turn { transform: rotateY(180deg); }
+        .book {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            perspective: 250rem;
+        }
+        .book .book-page {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            background: var(--pages-color);
+            box-shadow: 0 0 .6rem rgba(0,0,0,0.1);
+            display: flex;
+            padding: 2rem;
+            transform-style: preserve-3d;
+        }
+        .book-page.page-left{
+            box-shadow: -.6rem .6rem .6rem rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+        .profile-page{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            text-align: center;
+        }
+        .profile-page .img-box{
+             width: 180px;
+             height: 180px;
+             border-radius: 50%;
+             border: 0.25rem solid var(--main-color);
+             margin-bottom: .8rem;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             background: #eee;
+             font-size: 5rem;
+        }
+        .profile-page h1 { font-size: 2.2rem; line-height: 1.2; }
+        .profile-page h3{ color: var(--main-color); font-size: 1.3rem; }
+        .profile-page .social-media { margin: .6rem .8rem; }
+        .profile-page .social-media a{
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: transparent;
+            border: var(--border);
+            border-radius: 50%;
+            font-size: 1.3rem;
+            color: var(--main-color);
+            margin: 0 .2rem;
+            transition: .5s;
+        }
+        .profile-page .social-media a:hover{
+            background-color: var(--main-color);
+            color: var(--white-color);
+        }
+        .profile-page p { text-align: center; font-size: 0.95rem; line-height: 1.4; padding: 0 10px; color: var(--second-text-color); }
+        .profile-page .btn-box{ margin-top: 1.2rem; }
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 9.5rem;
+            height: 3rem;
+            background: var(--main-color);
+            border: var(--border) ;
+            border-radius: .3rem;
+            font-size: 1rem;
+            color: var( --white-color);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: .5s;
+            cursor: pointer;
+        }
+        .btn.contact-me { background: transparent; color: var(--main-color); }
+        .btn:hover { background: transparent; color: var(--main-color); }
+        .btn.contact-me:hover { background: var(--main-color); color: var(--white-color); }
+
+        .book-page.page-right{
+            position: absolute;
+            right: 0;
+            transform-style: preserve-3d;
+            transform-origin: left;
+            transition: transform 1s cubic-bezier(.645, .045, .355, 1);
+            z-index: 1;
+        }
+        .book-page.page-right.turn{ transform: rotateY(-180deg); }
+
+        .book-page .page-front,
+        .book-page .page-back{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--pages-color);
+            padding: 1.5rem 2rem;
+            backface-visibility: hidden; /* FIX: Prevents mirroring through the page */
+            -webkit-backface-visibility: hidden;
+        }
+        .book-page .page-front{ z-index: 2; transform: rotateY(0deg); }
+        .book-page .page-back{ transform: rotateY(180deg); z-index: 1; }
+
+        .title { text-align: center; color: var(--main-color); margin-bottom: 1rem; font-size: 1.8rem; }
+        .workeduc-box { border-left: var(--border); margin-top: 1rem; }
+        .workeduc-box .workeduc-content { position: relative; padding-left: 1.6rem; padding-bottom: 1rem; }
+        .workeduc-box .workeduc-content::before{
+            content: ''; position: absolute; top: 0; left: -0.65rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--main-color);
+        }
+        .workeduc-content .year { color: var(--main-color); font-size: 1rem; font-weight: bold; }
+        .workeduc-content h3{ font-size: 1.1rem; margin: .2rem 0; }
+        .workeduc-content p{ font-size: 0.85rem; text-align: justify ; color: var(--second-text-color); }
+        .number-page{ position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); font-weight: 600; }
+        .nextprev-btn{
+            position: absolute; bottom: .9rem; right: 1.5rem; width: 2rem; height: 2rem; cursor: pointer; font-size: 2rem; color: var(--second-text-color); display: inline-flex; justify-content: center; align-items: center; transition: .5s; z-index: 10;
+        }
+        .nextprev-btn:hover{ color: var(--main-color); }
+        .nextprev-btn.back{ left: 1.5rem; }
+
+        /* Skills Layout */
+        .skills-box{ display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem; }
+        .skills-content h3{ font-size: 1.1rem; margin-bottom: .4rem; border-bottom: 1px solid #ccc; }
+        .skills-content .content{ display: flex; flex-wrap: wrap; gap: .6rem; }
+        .skills-content .content span{
+            display: inline-flex; flex-direction: column; justify-content: center; align-items: center; width: 5.4rem; height: 4.6rem; border: var(--border); border-radius: .3rem; font-weight: 600; font-size: 0.75rem; transition: .3s ease; background: #fff;
+        }
+        .skills-content .content span:hover{ box-shadow: var(--box-shadow); transform: translateY(-3px); }
+        .skills-content .content span i{ color: var(--main-color); font-size: 1.8rem; margin-bottom: 2px; }
+
+        /* Portfolio Box */
+        .portfolio-box{ margin-top: 0.5rem; }
+        .portfolio-item { margin-bottom: 1rem; padding: 10px; border: 1px solid #eee; border-radius: 8px; background: rgba(255,255,255,0.5); }
+        .portfolio-item h3 { font-size: 1.1rem; color: var(--main-color); }
+        .portfolio-item p { font-size: 0.85rem; line-height: 1.3; margin-top: 4px; }
+
+        /* Contact Box */
+        .contact-box{ margin-top: 1rem; text-align: center; }
+        .contact-box .field{ width: 100%; background: transparent; border: var(--border); border-radius: .3rem; padding: .8rem; font-size: 1rem; color: var(--text-color); margin-bottom: 0.8rem; }
+        .contact-box textarea{ resize: none; height: 8rem; }
+        .back-profile{ position: absolute; bottom: 1.2rem; right: 2rem; width: 2.2rem; height: 2.2rem; background: transparent; border: var(--border); border-radius: .3rem; font-size: 1.2rem; color: var(--main-color); display: inline-flex; justify-content: center; align-items: center; transition: .5s; cursor: pointer; }
+        .back-profile:hover{ background: var(--main-color); color: var(--white-color); }
+        .back-profile p{ position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(.5); font-size: 0.9rem; opacity: 0; transition: .5s; color: var(--main-color); pointer-events: none; }
+        .back-profile:hover p{ opacity: 1; transform: translateX(-50%) scale(1); top: -1.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="cover cover-left"></div>
+        <div class="cover cover-right"></div>
+
+        <div class="book">
+            <!-- Profile Page (Left) -->
+            <div class="book-page page-left">
+                <div class="profile-page">
+                    <div class="img-box">👨‍💻</div>
+                    <h1>MEDISETTI PRUDHVI</h1>
+                    <h3>COMPUTER SCIENCE STUDENT</h3>
+
+                    <div class="social-media">
+                        <!-- REPLACE '#' with your actual links -->
+                        <a href="https://linkedin.com/in/prudhvi-medisetti" target="_blank" title="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
+                        <a href="https://github.com/prudhvi-medisetti" target="_blank" title="GitHub"><i class="bx bxl-github"></i></a>
+                        <a href="mailto:pardhupavan457@gmail.com" title="Email"><i class="bx bxs-envelope"></i></a>
+                        <a href="#" title="Twitter"><i class="bx bxl-twitter"></i></a>
+                    </div>
+
+                    <p>
+                        Analytical Computer Science student at Aditya College of Engineering & Technology. President of Ignite Club & Unstop Ambassador. Passionate about AI, Python, and scalable tech solutions.
+                    </p>
+
+                    <div class="btn-box">
+                        <a href="mailto:pardhupavan457@gmail.com" class="btn">Hire Me</a>
+                        <a href="#" class="btn contact-me">Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEAF 1: EDUCATION & EXPERIENCE -->
+            <div class="book-page page-right turn" id="turn-1">
+                <!-- Page 1 (Experience & Leadership) -->
+                <div class="page-front">
+                    <h1 class="title">Leadership</h1>
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-calendar"></i>2024 - Present</span>
+                            <h3>President - Ignite Club</h3>
+                            <p>Leading technical initiatives and student engagement activities at ACET.</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-calendar"></i>2023 - Present</span>
+                            <h3>Campus Ambassador - Unstop</h3>
+                            <p>Representing Unstop to facilitate competition awareness across the campus.</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-calendar"></i>Ongoing</span>
+                            <h3>Technical Hub Trainee</h3>
+                            <p>Intensive training in emerging technologies and industry-standard coding practices.</p>
+                        </div>
+                    </div>
+                    <span class="number-page">1</span>
+                    <span class="nextprev-btn" data-page="turn-1"><i class="bx bx-chevron-right"></i></span>
+                </div>
+
+                <!-- Page 2 (Education) -->
+                <div class="page-back">
+                    <h1 class="title">Education</h1>
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-graduation"></i>2022 - 2026</span>
+                            <h3>B.Tech (CSE)</h3>
+                            <p>Aditya College of Engineering & Technology. CGPA: 7.40</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-school"></i>2020 - 2022</span>
+                            <h3>Intermediate (MPC)</h3>
+                            <p>Higher Secondary Education. Result: 65%</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-building"></i>Until 2020</span>
+                            <h3>Secondary School</h3>
+                            <p>Foundational education. Result: 83%</p>
+                        </div>
+                    </div>
+                    <span class="number-page">2</span>
+                    <span class="nextprev-btn back" data-page="turn-1"><i class="bx bx-chevron-left"></i></span>
+                </div>
+            </div>
+
+            <!-- LEAF 2: CERTIFICATIONS & SKILLS -->
+            <div class="book-page page-right turn" id="turn-2">
+                <!-- Page 3 (Certifications) -->
+                <div class="page-front">
+                    <h1 class="title">Certifications</h1>
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year">2025</span>
+                            <h3>HTML & CSS Specialist</h3>
+                            <p>IT Specialist - Certiport (Pearson VUE).</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year">2026</span>
+                            <h3>Artificial Intelligence</h3>
+                            <p>IBM SkillsBuild - Core AI Concepts.</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year">Cisco</span>
+                            <h3>C Essentials-1</h3>
+                            <p>Cisco Networking Academy Foundations.</p>
+                        </div>
+                        <div class="workeduc-content">
+                            <span class="year">Microsoft</span>
+                            <h3>MOS Specialist</h3>
+                            <p>Microsoft Office Certified Expert.</p>
+                        </div>
+                    </div>
+                    <span class="number-page">3</span>
+                    <span class="nextprev-btn" data-page="turn-2"><i class="bx bx-chevron-right"></i></span>
+                </div>
+
+                <!-- Page 4 (Skills) -->
+                <div class="page-back">
+                    <h1 class="title">My Skills</h1>
+                    <div class="skills-box">
+                        <div class="skills-content">
+                            <h3>Programming</h3>
+                            <div class="content">
+                                <span><i class="bx bxl-python"></i>Python</span>
+                                <span><i class="bx bxl-java"></i>Java</span>
+                                <span><i class="bx bxl-c-plus-plus"></i>C/C++</span>
+                                <span><i class="bx bxl-html5"></i>Web</span>
+                            </div>
+                        </div>
+                        <div class="skills-content">
+                            <h3>Tools & Core</h3>
+                            <div class="content">
+                                <span><i class="bx bxl-git"></i>Git</span>
+                                <span><i class="bx bxs-component"></i>DSA</span>
+                                <span><i class="bx bxs-brain"></i>AI/ML</span>
+                                <span><i class="bx bxs-spreadsheet"></i>Excel</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="number-page">4</span>
+                    <span class="nextprev-btn back" data-page="turn-2"><i class="bx bx-chevron-left"></i></span>
+                </div>
+            </div>
+
+            <!-- LEAF 3: PROJECTS & CONTACT -->
+            <div class="book-page page-right turn" id="turn-3">
+                <!-- Page 5 (Projects) -->
+                <div class="page-front">
+                    <h1 class="title">Projects</h1>
+                    <div class="portfolio-box">
+                        <div class="portfolio-item">
+                            <h3>Pollution Reduction Game</h3>
+                            <p>Gamified digital platform aimed at reducing pollution through student engagement.</p>
+                        </div>
+                        <div class="portfolio-item">
+                            <h3>AI Online Proctoring</h3>
+                            <p>AI-assisted examination monitoring system to ensure integrity in online assessments.</p>
+                        </div>
+                    </div>
+                    <span class="number-page">5</span>
+                    <span class="nextprev-btn" data-page="turn-3"><i class="bx bx-chevron-right"></i></span>
+                </div>
+
+                <!-- Page 6 (Contact) -->
+                <div class="page-back">
+                    <h1 class="title">Contact Me!</h1>
+                    <div class="contact-box">
+                        <form action="https://formspree.io/f/pardhupavan457@gmail.com" method="POST">
+                            <input name="name" type="text" class="field" placeholder="Full Name" required>
+                            <input name="email" type="email" class="field" placeholder="Email Address" required>
+                            <textarea name="message" class="field" placeholder="Your Message" required></textarea>
+                            <input type="submit" value="Send Message" class="btn">
+                        </form>
+                    </div>
+                    <span class="number-page">6</span>
+                    <span class="nextprev-btn back" data-page="turn-3"><i class="bx bx-chevron-left"></i></span>
+                    <a href="#" class="back-profile">
+                        <p>Profile</p>
+                        <i class="bx bxs-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pageTurnBtn = document.querySelectorAll('.nextprev-btn');
+        const pages = document.querySelectorAll('.book-page.page-right');
+        const contactMeBtn = document.querySelector('.btn.contact-me');
+        const backProfileBtn = document.querySelector('.back-profile');
+        const coverRight = document.querySelector('.cover.cover-right');
+        const totalPages = pages.length;
+        let pageNumber = 0;
+
+        // Corrected Z-Index and Page Turning
+        pageTurnBtn.forEach((el, index) => {
+            el.onclick = () => {
+                const pageTurnId = el.getAttribute('data-page');
+                const pageTurn = document.getElementById(pageTurnId);
+
+                if(pageTurn.classList.contains('turn')){
+                    pageTurn.classList.remove('turn');
+                    // Reset stack depth when flipping back
+                    setTimeout(() => { pageTurn.style.zIndex = 20 - index; }, 500);
+                } else {
+                    pageTurn.classList.add('turn');
+                    // Increase stack depth when flipping forward
+                    setTimeout(() => { pageTurn.style.zIndex = 20 + index; }, 500);
+                }
+            }
+        });
+
+        // Contact me button jumps to last page
+        contactMeBtn.onclick = (e) => {
+            e.preventDefault();
+            pages.forEach((page, index) => {
+                setTimeout(() => {
+                    page.classList.add('turn');
+                    setTimeout(() => { page.style.zIndex = 20 + index; }, 500);
+                }, (index + 1) * 200 + 100);
+            });
+        }
+
+        // Back to profile resets all pages
+        backProfileBtn.onclick = (e) => {
+            e.preventDefault();
+            let idx = totalPages;
+            pages.forEach((_, index) => {
+                setTimeout(() => {
+                    idx--;
+                    pages[idx].classList.remove('turn');
+                    setTimeout(() => { pages[idx].style.zIndex = 10 + index; }, 500);
+                }, (index + 1) * 200 + 100);
+            })
+        }
+
+        // Opening animation
+        window.onload = () => {
+            setTimeout(() => { coverRight.classList.add('turn'); }, 2100);
+            setTimeout(() => { coverRight.style.zIndex = -1; }, 2800);
+
+            // Unflip pages sequentially to show Page 1
+            pages.forEach((_, index) => {
+                setTimeout(() => {
+                    const rev = totalPages - 1 - index;
+                    pages[rev].classList.remove('turn');
+                    setTimeout(() => { pages[rev].style.zIndex = 10 + index; }, 500);
+                }, (index + 1) * 200 + 2100);
+            });
+        }
+    </script>
+</body>
+</html>
